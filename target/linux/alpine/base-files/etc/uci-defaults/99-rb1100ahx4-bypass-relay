@@ -1,0 +1,18 @@
+#!/bin/sh
+
+. /lib/functions.sh
+
+[ "$(board_name)" = "mikrotik,rb1100ahx4" ] || exit 0
+
+uci -q get system.bypass_relay >/dev/null || {
+	uci -q batch <<-EOF
+		set system.bypass_relay='gpio_switch'
+		set system.bypass_relay.name='Bypass relay'
+		set system.bypass_relay.gpio_pin='bypass-relay'
+		set system.bypass_relay.value='1'
+	EOF
+
+	uci commit system
+}
+
+exit 0
