@@ -114,7 +114,7 @@ int main(int argc, char *argv[])
 		unsigned char field[4];
 		imgsiz = image->size + 3;
 		*(unsigned*)field = to_be32(image->id);
-		char filename[40], slnk[10];
+		char filename[40], slnk[16];
 
 		snprintf(filename, sizeof(filename), "NPE-%c.%08x",
 			 (field[0] & 0xf) + 'A', image->id);
